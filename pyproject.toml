@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jsharvest"
+version = "0.1.0"
+description = "JavaScript recon for authorized web testing: endpoints, hosts, params and masked secrets."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "LVogels" }]
+keywords = ["bug-bounty", "recon", "javascript", "security", "endpoints"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "selectolax>=0.3.21",
+    "typer>=0.12",
+    "rich>=13",
+    "pydantic>=2.5",
+    "jsbeautifier>=1.15",
+    "defusedxml>=0.7",
+    "idna>=3",
+]
+
+[project.urls]
+Homepage = "https://github.com/LVogels/jsharvest"
+Issues = "https://github.com/LVogels/jsharvest/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff", "black"]
+
+[project.scripts]
+jsharvest = "jsharvest.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jsharvest"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S108"]

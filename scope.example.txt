@@ -1,0 +1,11 @@
+# One rule per line. Copy the in-scope list from the program policy.
+# Patterns:
+#   example.com            exact host (ports 80/443 only)
+#   *.example.com          any subdomain (NOT the apex itself)
+#   example.com:8443       exact host on a specific port
+#   example.com:*          exact host on any port
+#   !blog.example.com      exclusion (always wins over inclusions)
+*.example.com
+example.com
+!blog.example.com
+!*.staging.example.com

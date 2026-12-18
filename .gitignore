@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.jsharvest-cache/
+.pytest_cache/
+.ruff_cache/
+out/
+tests/fixtures/secrets.js
+tests/fixtures/app.js.map
+.claude/
