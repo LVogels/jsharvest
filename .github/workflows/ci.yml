@@ -29,3 +29,18 @@ jobs:
         run: black --check src tests
       - name: Tests (no live targets; HTTP is mocked)
         run: pytest -q
+
+  # Single status check to require in branch protection: it fails unless every matrix job
+  # succeeded. `if: always()` is essential, otherwise a failed matrix would make this job
+  # "skipped", and GitHub counts a skipped required check as passing.
+  ci-ok:
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: All test matrix jobs passed
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: |
+          echo "test matrix result: $RESULT"
+          [ "$RESULT" = "success" ]
